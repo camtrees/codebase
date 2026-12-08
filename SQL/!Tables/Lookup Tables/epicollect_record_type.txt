@@ -24,7 +24,7 @@ CREATE TABLE public.epicollect_record_type (
 	CONSTRAINT epicollect_record_type_record_type_not_null NOT NULL record_type
 );
 CREATE UNIQUE INDEX epicollect_record_type_record_type_unique ON public.epicollect_record_type USING btree (record_type);
-COMMENT ON TABLE public.epicollect_record_type IS 'Lookup Table - EpiCollect record types (path the volunteer takes trhough the iPhone app)';
+COMMENT ON TABLE public.epicollect_record_type IS 'Lookup Table (EpiCollect) - EpiCollect record types (path the volunteer takes trhough the iPhone app)';
 
 -- Column comments
 

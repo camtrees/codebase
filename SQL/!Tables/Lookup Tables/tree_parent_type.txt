@@ -23,7 +23,7 @@ CREATE TABLE public.tree_parent_type (
 	CONSTRAINT tree_parent_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX tree_parent_type_parent_unique ON public.tree_parent_type USING btree (parent);
-COMMENT ON TABLE public.tree_parent_type IS 'Lookup Table - Mother and Father Trees';
+COMMENT ON TABLE public.tree_parent_type IS 'Lookup Table (tree) - Mother and Father Trees';
 
 -- Column comments
 

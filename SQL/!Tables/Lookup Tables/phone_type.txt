@@ -21,7 +21,7 @@ CREATE TABLE public.phone_type (
 	CONSTRAINT phone_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX phone_type_label_unique ON public.phone_type USING btree (label);
-COMMENT ON TABLE public.phone_type IS 'Lookup Table - Phone Type (home, cell, work, etc)';
+COMMENT ON TABLE public.phone_type IS 'Lookup Table (phone) - Phone Type';
 
 -- Column comments
 

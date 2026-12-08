@@ -28,7 +28,7 @@ CREATE TABLE public.town (
 	CONSTRAINT town_state_code_not_null NOT NULL state_code
 );
 CREATE UNIQUE INDEX town_name_and_state_code_unique ON public.town USING btree (name, state_code);
-COMMENT ON TABLE public.town IS 'Lookup Table - All towns in Maine with a few towns from other states';
+COMMENT ON TABLE public.town IS 'Lookup Table (town) - All towns in Maine with a few towns from other states';
 
 -- Column comments
 

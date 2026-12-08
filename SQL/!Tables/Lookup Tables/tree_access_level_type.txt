@@ -21,7 +21,7 @@ CREATE TABLE public.tree_access_level_type (
 	CONSTRAINT tree_access_level_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX tree_access_level_type_access_level_unique ON public.tree_access_level_type USING btree (access_level);
-COMMENT ON TABLE public.tree_access_level_type IS 'Lookup Table - Ease of access for trees';
+COMMENT ON TABLE public.tree_access_level_type IS 'Lookup Table (tree) - Ease of access for trees';
 
 -- Column comments
 

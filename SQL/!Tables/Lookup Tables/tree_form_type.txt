@@ -21,7 +21,7 @@ CREATE TABLE public.tree_form_type (
 	CONSTRAINT tree_form_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX tree_form_type_form_unique ON public.tree_form_type USING btree (form);
-COMMENT ON TABLE public.tree_form_type IS 'Lookup Table - Tree shape (straight, bushy)';
+COMMENT ON TABLE public.tree_form_type IS 'Lookup Table (tree) - Tree shape';
 
 -- Column comments
 

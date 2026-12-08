@@ -21,7 +21,7 @@ CREATE TABLE public.tree_access_method_type (
 	CONSTRAINT tree_access_method_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX tree_access_method_type_access_method_unique ON public.tree_access_method_type USING btree (access_method);
-COMMENT ON TABLE public.tree_access_method_type IS 'Lookup Table - Access method to pollinate or harves trees';
+COMMENT ON TABLE public.tree_access_method_type IS 'Lookup Table (tree) - Access method to pollinate or harves trees';
 
 -- Column comments
 

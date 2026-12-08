@@ -21,7 +21,7 @@ CREATE TABLE public.tree_access_path_type (
 	CONSTRAINT tree_access_path_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX tree_access_path_type_access_path_unique ON public.tree_access_path_type USING btree (access_path);
-COMMENT ON TABLE public.tree_access_path_type IS 'Lookup Table - Access path to a tree';
+COMMENT ON TABLE public.tree_access_path_type IS 'Lookup Table (tree) - Access path to a tree';
 
 -- Column comments
 

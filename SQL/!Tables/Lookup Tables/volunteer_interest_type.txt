@@ -21,7 +21,7 @@ CREATE TABLE public.volunteer_interest_type (
 	CONSTRAINT volunteer_interest_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX volunteer_interest_type_interest_unique ON public.volunteer_interest_type USING btree (interest);
-COMMENT ON TABLE public.volunteer_interest_type IS 'Lookup Table - Volunteer interests';
+COMMENT ON TABLE public.volunteer_interest_type IS 'Lookup Table (volunteer) - Volunteer interests';
 
 -- Column comments
 

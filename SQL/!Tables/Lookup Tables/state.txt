@@ -23,7 +23,7 @@ CREATE TABLE public.state (
 );
 CREATE UNIQUE INDEX state_code_unique ON public.state USING btree (code);
 CREATE UNIQUE INDEX state_name_unique ON public.state USING btree (name);
-COMMENT ON TABLE public.state IS 'Lookup Table - State codes plus Washing D.C.';
+COMMENT ON TABLE public.state IS 'Lookup Table (state) - State codes plus Washing D.C.';
 
 -- Column comments
 

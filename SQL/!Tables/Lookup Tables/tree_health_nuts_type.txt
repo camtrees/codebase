@@ -21,7 +21,7 @@ CREATE TABLE public.tree_health_nuts_type (
 	CONSTRAINT tree_health_nuts_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX tree_health_nuts_type_nuts_unique ON public.tree_health_nuts_type USING btree (nuts);
-COMMENT ON TABLE public.tree_health_nuts_type IS 'Lookup Table - Nut quantity produced by the tree';
+COMMENT ON TABLE public.tree_health_nuts_type IS 'Lookup Table (tree) - Nut quantity produced by the tree';
 
 -- Column comments
 

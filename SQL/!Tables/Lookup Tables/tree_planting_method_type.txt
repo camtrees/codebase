@@ -21,7 +21,7 @@ CREATE TABLE public.tree_planting_method_type (
 	CONSTRAINT tree_planting_method_type_planting_method_not_null NOT NULL planting_method
 );
 CREATE UNIQUE INDEX tree_planting_method_type_planting_method_unique ON public.tree_planting_method_type USING btree (planting_method);
-COMMENT ON TABLE public.tree_planting_method_type IS 'Lookup Table - Tube (if any) used to plant the tree';
+COMMENT ON TABLE public.tree_planting_method_type IS 'Lookup Table (tree) - Tube (if any) used to plant the tree';
 
 -- Column comments
 

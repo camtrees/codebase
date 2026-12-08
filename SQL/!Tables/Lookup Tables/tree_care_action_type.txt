@@ -21,7 +21,7 @@ CREATE TABLE public.tree_care_action_type (
 	CONSTRAINT tree_care_action_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX tree_care_action_type_care_action_unique ON public.tree_care_action_type USING btree (care_action);
-COMMENT ON TABLE public.tree_care_action_type IS 'Lookup Table - Care actions (water, weed, fertilize, prune)';
+COMMENT ON TABLE public.tree_care_action_type IS 'Lookup Table (tree) - Care actions';
 
 -- Column comments
 

@@ -21,7 +21,7 @@ CREATE TABLE public.tree_health_type (
 	CONSTRAINT tree_health_type_pkey PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX tree_health_type_health_unique ON public.tree_health_type USING btree (health);
-COMMENT ON TABLE public.tree_health_type IS 'Lookup Table - Tree health (good, poor, dead)';
+COMMENT ON TABLE public.tree_health_type IS 'Lookup Table (tree) - Tree health';
 
 -- Column comments
 
