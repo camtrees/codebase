@@ -1,0 +1,22 @@
+------------------------------------------------------------------------------------------
+-- Table : cc_tree_access_level_type
+------------------------------------------------------------------------------------------
+-- public.cc_tree_access_level_type definition
+
+-- Drop table
+
+-- DROP TABLE public.cc_tree_access_level_type;
+
+CREATE TABLE public.cc_tree_access_level_type (
+	id int4 GENERATED ALWAYS AS IDENTITY( MINVALUE 0 NO MAXVALUE START 0 NO CYCLE) NOT NULL, -- The PostGreSQL unique primary key (generated when the record is created)
+	access_level text NOT NULL, -- Ease of access to tree
+	CONSTRAINT cc_tree_access_level_type_access_level_not_null NOT NULL (access_level),
+	CONSTRAINT cc_tree_access_level_type_id_not_null NOT NULL (id),
+	CONSTRAINT cc_tree_access_level_type_pkey PRIMARY KEY (id)
+);
+COMMENT ON TABLE public.cc_tree_access_level_type IS 'Lookup Table (cc_tree) - Ease of access for trees';
+
+-- Column comments
+
+COMMENT ON COLUMN public.cc_tree_access_level_type.id IS 'The PostGreSQL unique primary key (generated when the record is created)';
+COMMENT ON COLUMN public.cc_tree_access_level_type.access_level IS 'Ease of access to tree';

@@ -1,0 +1,28 @@
+------------------------------------------------------------------------------------------
+-- Table : cc_tree_damage_type
+------------------------------------------------------------------------------------------
+-- public.cc_tree_damage_type definition
+
+-- Drop table
+
+-- DROP TABLE public.cc_tree_damage_type;
+
+CREATE TABLE public.cc_tree_damage_type (
+	id int4 GENERATED ALWAYS AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START 1 CACHE 1 NO CYCLE) NOT NULL, -- The PostGreSQL unique primary key (generated when the record is created)
+	damage text NOT NULL, -- Location on tree of any visible damage
+	CONSTRAINT cc_tree_damage_type_damage_not_null NOT NULL damage,
+	CONSTRAINT cc_tree_damage_type_id_not_null NOT NULL id,
+	CONSTRAINT cc_tree_damage_type_pkey PRIMARY KEY (id)
+);
+CREATE UNIQUE INDEX cc_tree_damage_type_damage_unique ON public.cc_tree_damage_type USING btree (damage);
+COMMENT ON TABLE public.cc_tree_damage_type IS 'Lookup Table (cc_tree) - Visible damage to tree';
+
+-- Column comments
+
+COMMENT ON COLUMN public.cc_tree_damage_type.id IS 'The PostGreSQL unique primary key (generated when the record is created)';
+COMMENT ON COLUMN public.cc_tree_damage_type.damage IS 'Location on tree of any visible damage';
+
+-- Permissions
+
+ALTER TABLE public.cc_tree_damage_type OWNER TO neondb_owner;
+GRANT ALL ON TABLE public.cc_tree_damage_type TO neondb_owner;

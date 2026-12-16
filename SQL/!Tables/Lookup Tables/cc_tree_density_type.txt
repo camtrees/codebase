@@ -1,0 +1,28 @@
+------------------------------------------------------------------------------------------
+-- Table : cc_tree_density_type
+------------------------------------------------------------------------------------------
+-- public.cc_tree_density_type definition
+
+-- Drop table
+
+-- DROP TABLE public.cc_tree_density_type;
+
+CREATE TABLE public.cc_tree_density_type (
+	id int4 GENERATED ALWAYS AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START 1 CACHE 1 NO CYCLE) NOT NULL, -- The PostGreSQL unique primary key (generated when the record is created)
+	density text NOT NULL, -- Is the Tree an ISOLATED tree or a tree in a GROVE of other chestnut trees
+	CONSTRAINT cc_tree_density_type_density_not_null NOT NULL density,
+	CONSTRAINT cc_tree_density_type_id_not_null NOT NULL id,
+	CONSTRAINT cc_tree_density_type_pkey PRIMARY KEY (id)
+);
+CREATE UNIQUE INDEX cc_tree_density_type_density_unique ON public.cc_tree_density_type USING btree (density);
+COMMENT ON TABLE public.cc_tree_density_type IS 'Lookup Table (cc_tree) - Tree density';
+
+-- Column comments
+
+COMMENT ON COLUMN public.cc_tree_density_type.id IS 'The PostGreSQL unique primary key (generated when the record is created)';
+COMMENT ON COLUMN public.cc_tree_density_type.density IS 'Is the Tree an ISOLATED tree or a tree in a GROVE of other chestnut trees';
+
+-- Permissions
+
+ALTER TABLE public.cc_tree_density_type OWNER TO neondb_owner;
+GRANT ALL ON TABLE public.cc_tree_density_type TO neondb_owner;

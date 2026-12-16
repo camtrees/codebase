@@ -1,0 +1,28 @@
+------------------------------------------------------------------------------------------
+-- Table : cc_tree_form_type
+------------------------------------------------------------------------------------------
+-- public.cc_tree_form_type definition
+
+-- Drop table
+
+-- DROP TABLE public.cc_tree_form_type;
+
+CREATE TABLE public.cc_tree_form_type (
+	id int4 GENERATED ALWAYS AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START 1 CACHE 1 NO CYCLE) NOT NULL, -- The PostGreSQL unique primary key (generated when the record is created)
+	form text NOT NULL, -- The tree form (straight or branching)
+	CONSTRAINT cc_tree_form_type_form_not_null NOT NULL form,
+	CONSTRAINT cc_tree_form_type_id_not_null NOT NULL id,
+	CONSTRAINT cc_tree_form_type_pkey PRIMARY KEY (id)
+);
+CREATE UNIQUE INDEX cc_tree_form_type_form_unique ON public.cc_tree_form_type USING btree (form);
+COMMENT ON TABLE public.cc_tree_form_type IS 'Lookup Table (cc_tree) - Tree shape';
+
+-- Column comments
+
+COMMENT ON COLUMN public.cc_tree_form_type.id IS 'The PostGreSQL unique primary key (generated when the record is created)';
+COMMENT ON COLUMN public.cc_tree_form_type.form IS 'The tree form (straight or branching)';
+
+-- Permissions
+
+ALTER TABLE public.cc_tree_form_type OWNER TO neondb_owner;
+GRANT ALL ON TABLE public.cc_tree_form_type TO neondb_owner;

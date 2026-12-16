@@ -1,0 +1,28 @@
+------------------------------------------------------------------------------------------
+-- Table : cc_tree_pollination_method_type
+------------------------------------------------------------------------------------------
+-- public.cc_tree_pollination_method_type definition
+
+-- Drop table
+
+-- DROP TABLE public.cc_tree_pollination_method_type;
+
+CREATE TABLE public.cc_tree_pollination_method_type (
+	id int4 GENERATED ALWAYS AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START 1 CACHE 1 NO CYCLE) NOT NULL, -- The PostGreSQL unique primary key (generated when the record is created)
+	pollination_method text NOT NULL, -- Best method to pollinate the tree
+	CONSTRAINT cc_tree_pollination_method_type_id_not_null NOT NULL id,
+	CONSTRAINT cc_tree_pollination_method_type_pkey PRIMARY KEY (id),
+	CONSTRAINT cc_tree_pollination_method_type_pollination_method_not_null NOT NULL pollination_method
+);
+CREATE UNIQUE INDEX cc_tree_pollination_method_type_pollination_method_unique ON public.cc_tree_pollination_method_type USING btree (pollination_method);
+COMMENT ON TABLE public.cc_tree_pollination_method_type IS 'Lookup Table (cc_tree) - Access method to pollinate tree';
+
+-- Column comments
+
+COMMENT ON COLUMN public.cc_tree_pollination_method_type.id IS 'The PostGreSQL unique primary key (generated when the record is created)';
+COMMENT ON COLUMN public.cc_tree_pollination_method_type.pollination_method IS 'Best method to pollinate the tree';
+
+-- Permissions
+
+ALTER TABLE public.cc_tree_pollination_method_type OWNER TO neondb_owner;
+GRANT ALL ON TABLE public.cc_tree_pollination_method_type TO neondb_owner;

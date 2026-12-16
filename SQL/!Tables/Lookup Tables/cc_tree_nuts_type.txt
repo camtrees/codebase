@@ -1,0 +1,28 @@
+------------------------------------------------------------------------------------------
+-- Table : cc_tree_nuts_type
+------------------------------------------------------------------------------------------
+-- public.cc_tree_nuts_type definition
+
+-- Drop table
+
+-- DROP TABLE public.cc_tree_nuts_type;
+
+CREATE TABLE public.cc_tree_nuts_type (
+	id int4 GENERATED ALWAYS AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START 1 CACHE 1 NO CYCLE) NOT NULL, -- The PostGreSQL unique primary key (generated when the record is created)
+	nuts text NOT NULL, -- Nut quantity
+	CONSTRAINT cc_tree_nuts_type_id_not_null NOT NULL id,
+	CONSTRAINT cc_tree_nuts_type_nuts_not_null NOT NULL nuts,
+	CONSTRAINT cc_tree_nuts_type_pkey PRIMARY KEY (id)
+);
+CREATE UNIQUE INDEX cc_tree_nuts_type_nuts_unique ON public.cc_tree_nuts_type USING btree (nuts);
+COMMENT ON TABLE public.cc_tree_nuts_type IS 'Lookup Table (cc_tree) - Nut quantity produced by the tree';
+
+-- Column comments
+
+COMMENT ON COLUMN public.cc_tree_nuts_type.id IS 'The PostGreSQL unique primary key (generated when the record is created)';
+COMMENT ON COLUMN public.cc_tree_nuts_type.nuts IS 'Nut quantity';
+
+-- Permissions
+
+ALTER TABLE public.cc_tree_nuts_type OWNER TO neondb_owner;
+GRANT ALL ON TABLE public.cc_tree_nuts_type TO neondb_owner;

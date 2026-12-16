@@ -1,0 +1,28 @@
+------------------------------------------------------------------------------------------
+-- Table : cc_tree_sun_availability_type
+------------------------------------------------------------------------------------------
+-- public.cc_tree_sun_availability_type definition
+
+-- Drop table
+
+-- DROP TABLE public.cc_tree_sun_availability_type;
+
+CREATE TABLE public.cc_tree_sun_availability_type (
+	id int4 GENERATED ALWAYS AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START 1 CACHE 1 NO CYCLE) NOT NULL, -- The PostGreSQL unique primary key (generated when the record is created)
+	sun_availability text NOT NULL, -- Levell of sun the tree receives
+	CONSTRAINT cc_tree_sun_availability_type_id_not_null NOT NULL id,
+	CONSTRAINT cc_tree_sun_availability_type_pkey PRIMARY KEY (id),
+	CONSTRAINT cc_tree_sun_availability_type_sun_availability_not_null NOT NULL sun_availability
+);
+CREATE UNIQUE INDEX cc_tree_sun_availability_type_sun_availability_unique ON public.cc_tree_sun_availability_type USING btree (sun_availability);
+COMMENT ON TABLE public.cc_tree_sun_availability_type IS 'Lookup Table (cc_tree) - Tree sun availability';
+
+-- Column comments
+
+COMMENT ON COLUMN public.cc_tree_sun_availability_type.id IS 'The PostGreSQL unique primary key (generated when the record is created)';
+COMMENT ON COLUMN public.cc_tree_sun_availability_type.sun_availability IS 'Levell of sun the tree receives';
+
+-- Permissions
+
+ALTER TABLE public.cc_tree_sun_availability_type OWNER TO neondb_owner;
+GRANT ALL ON TABLE public.cc_tree_sun_availability_type TO neondb_owner;
