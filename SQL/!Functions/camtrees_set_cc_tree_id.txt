@@ -1,0 +1,27 @@
+------------------------------------------------------------------------------------------
+-- Function : camtrees_set_cc_tree_id
+--
+-- Purpose  : Create the cc_tree_id value using the about to be inserted primary key (id)
+------------------------------------------------------------------------------------------
+-- DROP FUNCTION public.camtrees_set_cc_tree_id();
+
+CREATE OR REPLACE FUNCTION public.camtrees_set_cc_tree_id()
+	RETURNS  trigger
+	LANGUAGE plpgsql
+	AS       $function$
+
+	BEGIN
+		IF NEW.cc_tree_id IS NULL THEN
+			NEW.cc_tree_id :=
+				'cc-' ||
+				LPAD(
+					NEW.id::text,
+					GREATEST(4, LENGTH(NEW.id::text)),
+					'0'
+				);
+		END IF;
+	
+		RETURN NEW;
+	END;
+	$function$
+;
